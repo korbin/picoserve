@@ -326,11 +326,11 @@ impl<'r> Path<'r> {
         self.0 .0
     }
 
-    pub(crate) fn strip_slash_and_prefix(self, prefix: &str) -> Option<Self> {
+    pub fn strip_slash_and_prefix(self, prefix: &str) -> Option<Self> {
         Self(self.0.strip_prefix("/")?).strip_prefix(prefix)
     }
 
-    pub(crate) fn strip_prefix(self, prefix: &str) -> Option<Self> {
+    pub fn strip_prefix(self, prefix: &str) -> Option<Self> {
         self.0
             .strip_prefix(prefix)
             .filter(|path| path.is_empty() || path.0.starts_with('/'))
