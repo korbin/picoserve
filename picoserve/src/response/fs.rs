@@ -136,6 +136,20 @@ impl File {
     }
 }
 
+impl super::Content for File {
+    fn content_type(&self) -> &'static str {
+        self.content_type
+    }
+
+    fn content_length(&self) -> usize {
+        self.body.len()
+    }
+
+    async fn write_content<W: Write>(self, mut writer: W) -> Result<(), W::Error> {
+        writer.write_all(self.body).await
+    }
+}
+
 impl<State, PathParameters> crate::routing::RequestHandlerService<State, PathParameters> for File {
     async fn call_request_handler_service<R: Read, W: super::ResponseWriter<Error = R::Error>>(
         &self,
